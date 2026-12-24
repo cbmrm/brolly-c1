@@ -1,6 +1,6 @@
 // Practicar, ejercicio, banco, repaso y prueba inicial
 import {brolly,ico,I} from './art.js';import {$,$$,esc,back,toast,mmss} from './ui.js';import {DB,PARTS,PAPERS,LET,byPart,grade,gradeItem,gradeKwt,key,code,priority,day} from './core.js';
-import {SETS,setsOf,tasksOf,talks,lastAtt,BANK,cardOf,route} from './sets.js';import {KINDS} from '../content/bank.js';import DIAG from '../content/diagnostic.js';import TIPS from '../content/tips.js';
+import {SETS,locked,setsOf,tasksOf,talks,lastAtt,BANK,cardOf,route} from './sets.js';import {KINDS} from '../content/bank.js';import DIAG from '../content/diagnostic.js';import TIPS from '../content/tips.js';
 import {view,bind,count,expl,kwt} from './ex.js';import {Run,step,more} from './run.js';import {Snd} from './audio.js';import {msg} from './ai.js';
 const pc=(g,m)=>Math.round(100*g/m);
 export const tips=p=>`<details class="box"><summary>Cómo se hace esta parte</summary><ul style="margin:0;padding-left:20px;display:grid;gap:7px">${TIPS[p].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
@@ -17,7 +17,7 @@ function parte(m,p){const P=PARTS[p],l=P.p==='wri'?tasksOf(p):P.p==='spe'?talks(
  const cerr=P.p==='wri'||P.p==='spe'||l.length<2;
  m.innerHTML=`<div class="w nar st">${back('practicar',PAPERS[P.p].s,P.p)}<div><p class="dim">${PAPERS[P.p].t}, parte ${P.n}</p><h1>${P.t}</h1></div><p>${P.es}. ${P.q?`${P.q} preguntas, ${P.m===1?'un punto':'dos puntos'} cada una.`:''}</p>${tips(p)}
  <div class="list">${l.map((s,i)=>{const a=lastAtt(s.id+sfx),r=Run.get(s.id);return`<button class="item" data-go="${go}" data-arg="${s.id+sfx}"><span class="nr k${i%4}">${i+1}</span><span>${esc(s.title||P.t)}<small>${a?`Último resultado: ${String(a.got).replace('.',',')} de ${a.max}`:r&&!r.done&&P.p!=='spe'?'A medias':P.p==='wri'?({essay:'Essay',email:'Email',letter:'Letter',proposal:'Proposal',report:'Report',review:'Review'})[s.type]:'Sin hacer'}</small></span>${ico(I.next)}</button>`}).join('')}</div>
- ${l.some(s=>s.id.startsWith('m1'))?'':'<p class="dim">Al terminar el simulacro se añade aquí otro ejercicio de esta parte.</p>'}
+ ${locked(p)?'<p class="dim">Al terminar cada simulacro completo se añade aquí su ejercicio de esta parte.</p>':''}
  ${P.p==='rue'&&P.n<5?`<button data-go="banco" data-arg="${{r1:'co',r2:'gr',r3:'wf',r4:'kw'}[p]}">${ico(I.cards)}Practicar con frases sueltas</button>`:''}</div>`}
 
 /* ---- Reproductor de Listening para practicar ---- */

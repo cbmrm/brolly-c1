@@ -24,7 +24,23 @@ const pv=mc('pv',[
 ['We’ll have to ___ our spending if we want to save.',['cut back on','catch up on','keep up with','look up to'],'cut back on = recortar'],
 ['I’ll ___ you up on that offer of dinner!',['take','bring','pick','keep'],'take somebody up on = aceptar la oferta de alguien'],
 ['The noise from the street really ___ me down.',['gets','puts','takes','turns'],'get somebody down = deprimir, desanimar'],
-['He tried to ___ the mistake, but everyone had noticed.',['cover up','make up','turn up','bring up'],'cover up = ocultar']]);
+['He tried to ___ the mistake, but everyone had noticed.',['cover up','make up','turn up','bring up'],'cover up = ocultar'],
+['Her enthusiasm soon ___ when she saw how much work it was.',['wore off','took off','gave off','came off'],'wear off = irse pasando, desaparecer poco a poco'],
+['I ___ an old friend at the airport yesterday. What a coincidence!',['ran into','ran over','ran up','ran through'],'run into = encontrarse por casualidad con'],
+['If you ___ that attitude, nobody will want to help you.',['carry on with','carry out','carry off','carry over'],'carry on with = seguir con'],
+['We were all ready to leave when a problem ___.',['cropped up','brought up','picked up','made up'],'crop up = surgir de repente','«Bring up» es sacar un tema: necesita a alguien que lo haga.'],
+['He’s very generous, but some people ___ his kindness and never pay him back.',['play on','play down','play out','play along'],'play on = aprovecharse de (un sentimiento o una cualidad)'],
+['The minister tried to ___ the problem, saying that it affected very few people.',['play down','play on','play at','play along with'],'play something down = quitar importancia a'],
+['It took her months to ___ the shock.',['get over','get across','get by','get through to'],'get over = superar, recuperarse de'],
+['They don’t earn much, but they ___ somehow.',['get by','get across','get over','get at'],'get by = arreglárselas, ir tirando'],
+['He’s a good teacher: he knows how to ___ complicated ideas to children.',['get across','get by','get over with','get away with'],'get something across = hacer entender, transmitir'],
+['I wish you wouldn’t ___ my cooking. It isn’t that bad!',['run down','run into','run out of','run for'],'run something down = criticar, hablar mal de'],
+['The two brothers ___ over money and haven’t spoken since.',['fell out','fell through','fell back','fell behind'],'fall out = pelearse, enfadarse con alguien'],
+['Our holiday plans ___ when the airline went bankrupt.',['fell through','fell out','fell for','fell behind with'],'fall through = quedar en nada, no salir'],
+['She ___ her sister when the neighbours accused her of lying.',['stood up for','stood in for','stood out from','stood by for'],'stand up for = defender a','«Stand in for» es sustituir a alguien.'],
+['I can’t ___ his rudeness any longer.',['put up with','come up with','keep up with','catch up with'],'put up with = aguantar'],
+['The police are ___ the cause of the fire.',['looking into','looking after','looking up to','looking out for'],'look into = investigar'],
+['Volunteers went from door to door to ___ support for the campaign.',['drum up','bring round','set out','take after'],'drum up = conseguir (apoyo, dinero, clientes) a base de esfuerzo']]);
 const co=mc('co',[
 ['The new rules will come into ___ on 1 March.',['force','power','pressure','strength'],'come into force = entrar en vigor'],
 ['It goes without ___ that you’re welcome to stay.',['saying','telling','speaking','mentioning'],'it goes without saying = huelga decir'],
@@ -49,7 +65,23 @@ const co=mc('co',[
 ['Her comments ___ a chord with many parents.',['struck','beat','knocked','played on'],'strike a chord = tocar la fibra, conectar'],
 ['He’s in ___ need of a holiday.',['desperate','heavy','furious','bitter'],'in desperate need of = con una necesidad urgente de'],
 ['They have a lot in ___.',['common','general','shared','particular'],'have a lot in common = tener mucho en común'],
-['The plan is doomed to ___.',['failure','fault','mistake','defect'],'doomed to failure = condenado al fracaso']]);
+['The plan is doomed to ___.',['failure','fault','mistake','defect'],'doomed to failure = condenado al fracaso'],
+['The new boss wants to ___ changes gradually.',['implement','perform','fulfil','commit'],'implement changes = poner en marcha cambios'],
+['You’ve ___ a very good point there.',['made','done','said','told'],'make a point = hacer una observación, decir algo acertado'],
+['The two events are ___ related: one led to the other.',['closely','nearly','shortly','narrowly'],'closely related = estrechamente relacionado'],
+['Smoking is ___ forbidden in the building.',['strictly','heavily','tightly','deeply'],'strictly forbidden = terminantemente prohibido'],
+['I have a ___ feeling that we’ve met before.',['sneaking','creeping','hiding','stealing'],'a sneaking feeling = una vaga sospecha'],
+['He ___ his temper and slammed the door.',['lost','missed','dropped','failed'],'lose your temper = perder los estribos'],
+['It’s a ___ conclusion that they will win.',['foregone','foreseen','forgiven','forgotten'],'a foregone conclusion = un resultado cantado'],
+['The project is still in its ___ stages.',['early','young','new','fresh'],'in its early stages = en sus primeras fases'],
+['She ___ great importance to being on time.',['attaches','joins','fastens','sticks'],'attach importance to = dar importancia a'],
+['By driving in that storm, we ___ the risk of having an accident.',['ran','made','did','put'],'run the risk of = correr el riesgo de'],
+['The news came as a ___ surprise to all of us.',['complete','full','entire','whole'],'a complete surprise = una sorpresa total'],
+['I haven’t the ___ idea what you’re talking about.',['faintest','thinnest','lowest','weakest'],'not have the faintest idea = no tener ni la más remota idea'],
+['Tickets are in ___ supply, so book early.',['short','little','small','poor'],'in short supply = escaso'],
+['His argument doesn’t ___ water.',['hold','keep','carry','take'],'not hold water = no sostenerse (un argumento)'],
+['The company ___ a loss for the first time in ten years.',['made','did','put','got'],'make a loss = tener pérdidas'],
+['Technology is advancing at a ___ pace.',['rapid','heavy','hasty','loud'],'at a rapid pace = a un ritmo rápido']]);
 const gr=mc('gr',[
 ['Not until I got home ___ that I’d lost my keys.',['did I realise','I realised','I did realise','had I realise'],'Con «Not until…» delante, la inversión va en la oración principal: did I realise.'],
 ['Had I known, I ___ differently.',['would have acted','would act','had acted','will have acted'],'«Had I known» = «If I had known». Tercera condicional: would have + participio.'],
@@ -66,7 +98,19 @@ const gr=mc('gr',[
 ['Under no circumstances ___ this button.',['should you press','you should press','you press','you must press'],'Expresión negativa delante: inversión del modal y el sujeto.'],
 ['They needn’t ___ so early; the shop was closed.',['have come','come','to come','had come'],'«Needn’t have + participio» = no hacía falta que vinieran, pero vinieron.'],
 ['Little ___ that he was being watched.',['did he know','he knew','he did know','knew he not'],'«Little» delante con sentido negativo: inversión.'],
-['___ it not been for your help, we’d have lost.',['Had','If','Should','Were'],'«Had it not been for…» = de no haber sido por…']]);
+['___ it not been for your help, we’d have lost.',['Had','If','Should','Were'],'«Had it not been for…» = de no haber sido por…'],
+['Hardly ___ the house when it began to pour.',['had we left','we had left','did we left','we left'],'«Hardly had… when…» = apenas habíamos… cuando… Lleva inversión.'],
+['She’s the only person ___ I would trust with my keys.',['who','which','whose','what'],'Relativo de persona: «who» (también «that» o nada). «Which» es para cosas.'],
+['I’d sooner ___ than ask him for money.',['walk','to walk','walking','walked'],'«Would sooner» funciona como «would rather»: infinitivo sin «to».'],
+['The more you practise, ___ it becomes.',['the easier','easier','the easiest','more easy'],'«The + comparativo…, the + comparativo…» = cuanto más…, más…'],
+['She denied ___ the message.',['having seen','to see','to have seen','see'],'«Deny» va con -ing: «denied seeing / having seen».'],
+['Only by working together ___ solve this problem.',['can we','we can','we could','do we can'],'«Only by…» delante obliga a invertir: can we.'],
+['The bridge ___ since June, so we have to go the long way round.',['has been closed','is closing','was closing','has closed itself'],'Estado que empezó en el pasado y sigue: present perfect.'],
+['Try as he ___, he couldn’t open the jar.',['might','should','must','ought'],'«Try as he might» = por más que lo intentó. Es una expresión fija.'],
+['You ___ better leave now if you want to catch the train.',['had','would','should','have'],'«You’d better» es «you had better» + infinitivo sin «to».'],
+['It was ___ a boring film that half the audience left.',['such','so','too','very'],'«Such a + adjetivo + nombre… that». Con «so» sería «so boring a film».'],
+['Suppose you ___ the lottery, what would you do first?',['won','win','will win','have won'],'«Suppose» + pasado para imaginar algo poco probable: fíjate en «would» después.'],
+['The report recommends that the school ___ more teachers.',['employ','employing','to employ','is employing'],'Tras «recommend that» se usa la forma base (subjuntivo): employ.']]);
 const wf=[
 ['The instructions were so ___ that I gave up.','CONFUSE',['confusing'],'Cosa que causa confusión: -ing. «Confused» es quien la siente.'],
 ['There has been steady ___ in the number of visitors.','GROW',['growth'],'grow → growth (crecimiento).'],
@@ -83,7 +127,21 @@ const wf=[
 ['It’s a ___ problem, with no easy answer.','TROUBLE',['troublesome','troubling'],'trouble → troublesome (molesto) o troubling (preocupante).'],
 ['The painting turned out to be ___: a cheap copy.','WORTH',['worthless'],'worth → worthless (sin valor). «Worthy» es «digno».'],
 ['His ___ to help surprised us; he’s usually so kind.','REFUSE',['refusal'],'refuse → refusal (negativa).'],
-['The road was ___ after the storm to let lorries pass.','WIDE',['widened'],'wide → widen → widened (ensanchar).']
+['The road was ___ after the storm to let lorries pass.','WIDE',['widened'],'wide → widen → widened (ensanchar).'],
+['His story was so ___ that nobody took it seriously.','BELIEVE',['unbelievable'],'believe → believable → unbelievable (increíble).'],
+['The two countries signed an ___ on fishing rights.','AGREE',['agreement'],'agree → agreement (acuerdo).'],
+['She spoke with great ___, choosing every word carefully.','PRECISE',['precision','preciseness'],'precise → precision. «Preciseness» también existe, pero es menos frecuente.'],
+['There’s been an accident, so it’s highly ___ that they’ll arrive on time.','LIKE',['unlikely'],'like → likely → unlikely (poco probable). La primera parte de la frase pide el negativo.'],
+['The museum has a fine ___ of ancient coins.','COLLECT',['collection'],'collect → collection.'],
+['The new motorway will ___ the journey by twenty minutes.','SHORT',['shorten'],'short → shorten (acortar).'],
+['I was impressed by the ___ of her argument.','STRONG',['strength'],'strong → strength (fuerza).'],
+['Many animals in this region are ___ and risk disappearing.','DANGER',['endangered'],'danger → endanger → endangered (en peligro de extinción).'],
+['He resigned ___, without telling anyone in advance.','EXPECT',['unexpectedly'],'expect → unexpected → unexpectedly.'],
+['Regular exercise is ___ to your health.','BENEFIT',['beneficial'],'benefit → beneficial (beneficioso).'],
+['Thanks to her ___, the project was finished on time.','DETERMINE',['determination'],'determine → determination (empeño).'],
+['The first chapter is quite good, but the rest is painfully ___.','REPEAT',['repetitive','repetitious'],'repeat → repetitive (repetitivo). «Repetitious» también existe.'],
+['There is a great ___ of opinion within the party.','DIVERSE',['diversity'],'diverse → diversity.'],
+['The witness gave a ___ account that nobody could prove wrong.','CONVINCE',['convincing'],'convince → convincing (que convence). «Convinced» es quien está convencido.']
 ].map(([q,stem,a,x],i)=>({id:`b:wf${i+1}`,k:'wf',q,stem,a,x}));
 const kw=[
 ['I’m sure it was Paul who called.','MUST','It',' who called.',[['must have been'],['paul']],'must have been Paul','«Must have + participio»: deducción sobre el pasado.'],
@@ -97,7 +155,17 @@ const kw=[
 ['I’d prefer to stay at home tonight.','RATHER','I',' at home tonight.',[['would rather'],['stay','be']],'would rather stay','«Would rather» + infinitivo sin «to».'],
 ['It’s pointless to argue with him.','POINT','There is',' with him.',[['no point','no point in','little point in','little point'],['arguing']],'no point in arguing','«There’s no point (in) + -ing».'],
 ['The last time I ate meat was in 2015.','SINCE','I have',' 2015.',[['not eaten meat','not had meat','not eaten any meat','not had any meat'],['since']],'not eaten meat since',''],
-['I found it hard to follow the plot.','DIFFICULTY','I',' the plot.',[['had difficulty','had difficulty in','had some difficulty in','had some difficulty'],['following']],'had difficulty following','«Have difficulty (in) + -ing».']
+['I found it hard to follow the plot.','DIFFICULTY','I',' the plot.',[['had difficulty','had difficulty in','had some difficulty in','had some difficulty'],['following']],'had difficulty following','«Have difficulty (in) + -ing».'],
+['It was such a cold night that the pipes froze.','SO','The night',' the pipes froze.',[['was so cold'],['that']],'was so cold that','«Such a + adjetivo + nombre» = «so + adjetivo».'],
+['I regret not telling her the truth.','WISH','I',' her the truth.',[['wish i had','wish that i had'],['told']],'wish I had told','«Wish» + past perfect para lamentar algo pasado.'],
+['Nobody has ever spoken to me so rudely.','NEVER','I',' to so rudely.',[['have never'],['been spoken']],'have never been spoken','Pasiva de «speak to somebody»: la preposición se queda detrás.'],
+['He didn’t want to upset her, so he said nothing.','AVOID','He said nothing',' her.',[['to avoid','in order to avoid','so as to avoid'],['upsetting']],'to avoid upsetting','«Avoid» siempre lleva -ing.'],
+['It’s possible that they missed the bus.','MIGHT','They',' the bus.',[['might have'],['missed']],'might have missed','«Might have + participio» = puede que hayan…'],
+['The manager is responsible for the staff.','CHARGE','The manager',' the staff.',[['is in'],['charge of']],'is in charge of',''],
+['I had never seen such a beautiful place.','MOST','It was',' I had ever seen.',[['the most'],['beautiful place']],'the most beautiful place','Superlativo + «ever»: «the most… I had ever seen».'],
+['They postponed the match because of the rain.','OFF','The match',' because of the rain.',[['was put'],['off']],'was put off','«Put off» = aplazar, aquí en pasiva.'],
+['“Don’t touch the wire,” the electrician said to us.','WARNED','The electrician',' the wire.',[['warned us'],['not to touch','against touching']],'warned us not to touch','«Warn somebody not to do» o «against doing».'],
+['However hard he tried, he couldn’t sleep.','MATTER','He couldn’t sleep, no',' he tried.',[['matter how'],['hard']],'matter how hard','«However hard» = «no matter how hard».']
 ].map(([lead,key,pre,post,a,show,x],i)=>({id:`b:kw${i+1}`,k:'kw',lead,key,pre,post:post.trim(),a,show,x}));
 export const KINDS={pv:['Phrasal verbs','phrasal'],co:['Collocations','colloc'],wf:['Word formation','wordf'],kw:['Key word transformations','kwt'],gr:['Gramática de C1','grammar']};
 export default [...pv,...co,...gr,...wf,...kw];

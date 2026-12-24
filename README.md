@@ -9,7 +9,11 @@ Web personal para preparar el examen C1 Advanced: https://carlosbernalmateo-cmd.
 ## Pruebas
 
 - `npm test` revisa el contenido, las claves y la corrección.
-- `python3 -m http.server 8123` y `node tests/app.e2e.cjs` recorren la app en un iPhone y un ordenador simulados (necesita Playwright).
+- `python3 -m http.server 8123` y `node tests/app.e2e.cjs`, `ampliacion.e2e.cjs`, `speaking.e2e.cjs` e `ia-offline.e2e.cjs` recorren la app en un iPhone y un ordenador simulados (necesita Playwright; `D=pc` o `D=movil` elige uno).
+
+## Contenido
+
+Los identificadores empiezan por `p-`, `s-` y `q-` (práctica) o `m1-` y `m2-` (simulacros completos). El progreso guardado los usa: no los cambies ni los reutilices, y en `content/bank.js` añade frases solo al final de cada lista.
 
 Al cambiar cualquier archivo, sube el número de `V` en `sw.js`. Si añades audios, actualiza `js/files.js`.
 

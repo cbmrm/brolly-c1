@@ -1,6 +1,6 @@
 // Funciona sin conexión. Solo toca cachés que empiezan por «brolly-c1-».
-const V='brolly-c1-app-2',AU='brolly-c1-audio-1';
-const CORE=['./','index.html','manifest.webmanifest','css/app.css',...['app','ai','art','audio','core','ex','exam','files','home','pics','profile','run','sets','talk','ui','views','write'].map(x=>`js/${x}.js`),...['bank','diagnostic','listening','reading-mock','reading-practice','speaking','tips','writing'].map(x=>`content/${x}.js`),'fonts/figtree-latin-wght-normal.woff2','fonts/figtree-latin-ext-wght-normal.woff2','img/icon-180.png','img/icon-192.png','img/icon-512.png'];
+const V='brolly-c1-app-3',AU='brolly-c1-audio-1';
+const CORE=['./','index.html','manifest.webmanifest','css/app.css',...['app','ai','art','audio','core','ex','exam','files','home','pics','profile','run','sets','talk','ui','views','write'].map(x=>`js/${x}.js`),...['bank','diagnostic','listening','listening-2','reading-2','reading-mock','reading-mock-2','reading-practice','speaking','speaking-2','tips','writing','writing-2'].map(x=>`content/${x}.js`),'fonts/figtree-latin-wght-normal.woff2','fonts/figtree-latin-ext-wght-normal.woff2','img/icon-180.png','img/icon-192.png','img/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('brolly-c1-')&&k!==V&&k!==AU).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

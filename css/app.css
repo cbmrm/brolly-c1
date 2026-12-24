@@ -98,3 +98,5 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}.fest{bottom:calc(70px + env(safe-area-inset-bottom))}body.foco{padding-bottom:0}body.foco nav,body.foco .top{display:none}body.foco .fest{bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom))}body.foco .w{padding-top:max(12px,env(safe-area-inset-top))}
 .signs{grid-template-columns:1fr 1fr;gap:10px}.sign{font-size:17px}.sheet{padding:16px 15px;border-radius:20px}.w{padding-top:18px}.say{gap:10px}.say .kopf{width:70px}.say>div{padding:14px 16px}.score .kopf{width:74px}}
 .sheet div[lang] p{margin:0 0 .8em}.sheet div[lang] p:last-child{margin:0}
+
+mark{background:var(--c0);color:inherit;border-radius:6px;padding:1px 3px}mark sup{font-size:.7em;font-weight:800;margin-left:2px}.notas{margin:0;padding-left:24px;display:grid;gap:12px}.nota{padding:4px 0}.cambio{display:grid;gap:4px;padding-bottom:10px;border-bottom:2px solid var(--line)}.cambio:last-child{border:0}

@@ -1,5 +1,5 @@
 // Speaking en voz alta: examinador grabado, compañero y comentarios solo al final
-import {brolly,ico,I} from './art.js';import {$,$$,esc,back,toast,mmss,wait} from './ui.js';import {DB,PARTS} from './core.js';import {TALK,open} from './sets.js';import {FR,CRITS} from '../content/speaking.js';import {pic,PICS} from './pics.js';import {step,more} from './run.js';import {Snd,Rec,wav} from './audio.js';import {AI,msg,transcribe,partner,speakingPrompt} from './ai.js';import {tips} from './views.js';import {errs,li,co} from './write.js';import {Ex} from './exam.js';
+import {brolly,ico,I} from './art.js';import {$,$$,esc,back,toast,mmss,wait} from './ui.js';import {DB,PARTS} from './core.js';import {TALK,open} from './sets.js';import {FR,CRITS} from '../content/speaking.js';import {pic,PICS} from './pics.js';import {step,more} from './run.js';import {Snd,Rec,wav} from './audio.js';import {AI,msg,transcribe,partner,speakingPrompt} from './ai.js';import {tips} from './views.js';import {errs,li,co,noted} from './write.js';import {Ex,EX} from './exam.js';
 const KS=['grammar','lexis','discourse','pronunciation','interaction'],num=v=>v===null||v===undefined||!Number.isFinite(+v)?null:Math.max(0,Math.min(5,+v));
 // Sin clave, el compañero usa estas frases preparadas
 const ALEX=[x=>`Yes, I see what you mean. And what about ${x}? Do you think that matters as much?`,x=>`I’m not so sure, actually. I’d say that ${x} makes a bigger difference. Don’t you agree?`,x=>`That’s a good point. We haven’t mentioned ${x} yet. What’s your view on that?`];
@@ -12,7 +12,7 @@ function script(s,p){const all=p==='all',L=[],id='x-'+s.id;
  if(all)L.push({f:'x-s4',t:'Now let’s talk a little more about this topic.'});
  if(all||p==='s4')s.s4.forEach((t,i)=>L.push({part:'s4',f:`${id}-s4-${i}`,t,a:45}));
  if(all)L.push({f:'x-bye',t:'Thank you. That is the end of the test.'});return L}
-export function hablar(m,arg){const[id,p='all']=arg.split('/'),s=TALK[id],ex=Ex.get(),mock=p==='all'&&id==='m1-s'&&ex?.kind==='full'&&ex.papers.spe?.st!=='done';
+export function hablar(m,arg){const[id,p='all']=arg.split('/'),s=TALK[id],ex=Ex.get(),mock=p==='all'&&!!ex&&EX[ex.kind]?.papers.spe?.talk===id&&ex.papers.spe?.st!=='done';
  if(!s||!(open(id,'s1')||mock))return void(location.hash='#/practicar/spe');
  const all=p==='all',L=script(s,p),P=PARTS[p];let i=0,tok=0,turns=[],noMic=false,urls=[],raf=0,busy=null,stopTurn=null,showT=false,paused=false;
  const intro=()=>{noMic=false;document.body.classList.remove('foco');m.innerHTML=`<div class="w nar st">${mock?back('simulacro','Simulacro'):back('practicar',all?'Speaking':`Speaking, parte ${P.n}`,all?'spe':p)}<h1>${all?'Speaking completo':P.t}</h1>
@@ -39,9 +39,9 @@ export function hablar(m,arg){const[id,p='all']=arg.split('/'),s=TALK[id],ex=Ex.
  const lineP=async(c,t)=>{turns.push({who:'p',part:c.part,t});draw(c,'x',{who:'p',t});if(!await Snd.say(t))await wait(Math.min(6000,1200+t.length*45))};
  // Partes en pareja: se alternan los turnos hasta agotar el tiempo
  const pair=async c=>{const k=tok;let left=c.a,n=0;const rest=[...c.ideas];
-  while(left>8&&n<6){const q=n?turns.filter(t=>t.who==='p').pop()?.t:c.t,tn=await speak(c,Math.min(left,AI.on?45:35),q);if(!tn||k!==tok)return;left-=tn.sec;n++;if(left<=8)break;
+  while(left>8&&n<6){const q=n?turns.filter(t=>t.who==='p').pop()?.t:c.t,tn=await speak(c,Math.min(left,AI.on?45:35),q);if(!tn||k!==tok)return;left-=tn.sec;n++;if(left<=8||c.dec&&!AI.on&&n>2)break;
    let say='';if(AI.on&&tn.pcm&&tn.loud>.4){draw(c,'w');try{const h=turns.filter(t=>t.part==='s3'&&t!==tn).map(t=>`${t.who==='u'?'Learner':'Alex'}: ${t.t||'…'}`).join('\n'),r=await partner(tn.pcm,`Question: ${s.s3.q} Prompts: ${c.ideas.join(', ')}. ${c.dec?'You are now deciding together: '+s.s3.dec:'Discuss; do not decide yet.'}`,h);tn.t=String(r.heard||'');say=String(r.reply||'')}catch(e){tn.err=e;tr(tn);toast(msg(e))}if(k!==tok)return}
-   if(!say){tr(tn);rest.shift();say=c.dec?(n===1?`I’d probably choose ${c.ideas[2]}, but I could be persuaded. Why do you prefer your choice?`:'All right, you’ve convinced me. Shall we go for that one, then?'):ALEX[(n-1)%3](rest[0]||c.ideas[0])}
+   if(!say){tr(tn);rest.shift();say=c.dec?(n===1?`I’d probably choose ${c.ideas[2]}, but I could be persuaded. Why do you prefer your choice?`:'All right, you’ve convinced me. Shall we go for that one, then?'):rest[0]?ALEX[(n-1)%3](rest[0]):'That’s an interesting way of putting it. Could you give me an example?'}
    await lineP(c,say);if(k!==tok)return}};
  const play=async()=>{const k=++tok;for(;i<L.length;i++){const c=L[i];if(c.part!==L[i-1]?.part||!c.part)showT=showT&&!mock;draw(c,'x',{t:c.t});
    try{const r=await Snd.file(c.f);if(k!==tok)return;if(!r)return}catch(e){if(k!==tok)return;toast(msg(e));showT=true;draw(c,'x',{t:c.t});await Snd.say(c.t);if(k!==tok)return;await wait(1500);if(k!==tok)return}
@@ -53,6 +53,8 @@ export function hablar(m,arg){const[id,p='all']=arg.split('/'),s=TALK[id],ex=Ex.
     if(k===tok&&AI.on&&c.part==='s4'&&/-s4-[13]$/.test(c.f)){const tn=turns[turns.length-1];if(tn.p){draw(c,'w');await Promise.race([tn.p,wait(20000)]);if(k!==tok)return;try{const t=await AI.ask(`You are Alex, a candidate in a C1 speaking test. The examiner asked: "${c.t}". Your partner said: "${tn.t||''}". React in 1 or 2 short natural British English sentences, partly disagreeing or adding something, and end by asking for their view. Never correct or teach. Answer only with what Alex says.`,{fast:1,ms:20000});if(k!==tok)return;await lineP(c,t);if(k!==tok)return;tr(await speak(c,30,t))}catch{}}}}
    if(k!==tok)return}
   end()};
+ const gloss=k=>s.ej.n[k]?.length?`<p style="margin-top:12px"><b>Para quedarte con ello</b></p>${s.ej.n[k].map(([a,b])=>`<div class="nota"><b lang="en">${esc(a)}</b><br>${esc(b)}</div>`).join('')}`:'',qa=(q,a)=>`<div><b lang="en">${esc(q)}</b><p class="txt" lang="en" style="margin:4px 0 14px">${esc(a)}</p></div>`,dial=l=>l.map(([w,t])=>`<div class="turn ${w==='A'?'u':'alex'}" style="margin-bottom:10px"><small>${w==='A'?'Tú':'Alex'}</small><span lang="en">${esc(t)}</span></div>`).join('');
+ const ejemplo=q=>{const E=s.ej;return`<details class="box"><summary>Parte ${PARTS[q].n}, ${PARTS[q].t}</summary>${q==='s1'?s.s1.slice(0,all?4:6).map((t,j)=>qa(t,E.s1[j])).join('')+gloss('s1'):q==='s2'?`<button data-mod="1">${ico(I.sound)}Escuchar el modelo</button><p class="dim">Fotos 1 y 2. Voz sintética.</p>${noted(s.s2.model,E.d)}<h3>Sobre las fotos de tu compañero</h3><p class="txt" lang="en">${esc(E.s2b)}</p>${gloss('s2b')}`:q==='s3'?`<div class="st">${dial(E.s3)}</div><h3>La decisión</h3><div class="st">${dial(E.s3b)}</div>${gloss('s3')}`:s.s4.map((t,j)=>qa(t,E.s4[j])).join('')+gloss('s4')}</details>`};
  const parts=()=>[...new Set(turns.filter(t=>t.who==='u').map(t=>t.part))];
  let fb=null,self=[];
  const end=()=>{tok++;Rec.cancel();document.body.classList.remove('foco');const u=turns.filter(t=>t.who==='u');if(!u.length)return intro();
@@ -68,10 +70,11 @@ export function hablar(m,arg){const[id,p='all']=arg.split('/'),s=TALK[id],ex=Ex.
    ${f.good?.length?`<h3>Lo que ya haces bien</h3>${li(f.good)}`:''}${f.next?.length?`<h3>Lo que más te ayudaría</h3>${li(f.next)}`:''}${errs(f.errors)?`<h3>Para corregir</h3>${errs(f.errors)}`:''}${f.phrases?.length?`<h3>Expresiones que te habrían servido</h3>${li(f.phrases)}`:''}</section>`:AI.on?'':`<div class="box"><b>Escúchate y evalúate</b><span>Con una clave de Gemini tendrás además la transcripción y comentarios por criterio.</span><button data-go="perfil" data-arg="gemini" style="justify-self:start">Poner mi clave</button></div>`}</div>
   <section class="st"><h2>Tus respuestas</h2>${turns.map((t,j)=>`<div class="turn ${t.who==='p'?'alex':t.who}"><small>${t.who==='u'?`Tú, ${Math.round(t.sec)} s`:t.who==='p'?'Alex':'Examinadora'}</small>${t.who==='u'?`${t.t?`<span lang="en">${esc(t.t)}</span><br>`:''}${t.url?`<button class="s" data-u="${j}">${ico(I.sound)}Escucharme</button>`:t.t?'':'<span class="dim">Sin grabación</span>'}`:`<span lang="en">${esc(t.t)}</span>`}</div>`).join('')}</section>
   <section class="st"><h2>Revísate</h2><p class="dim">Los criterios oficiales, en forma de preguntas. Escúchate y marca lo que cumplas.</p><div class="list">${[['He usado estructuras variadas, no solo frases cortas'],['He sido preciso con las palabras y no he repetido siempre las mismas'],['He hablado seguido, con ideas ordenadas y sin quedarme corto'],['Se me entiende todo a la primera'],['He respondido a lo que decía la otra persona']].map(([t],j)=>`<button class="op" data-self="${j}" aria-pressed="${!!self[j]}">${t}</button>`).join('')}</div></section>
-  ${parts().includes('s2')?`<details class="box"><summary>Respuesta modelo de la parte 2</summary><p class="txt" lang="en">${esc(s.s2.model)}</p></details>`:''}
+  <section class="st"><h2>Respuestas de ejemplo</h2><p class="dim">Escritas para esta app. No hay que decir lo mismo: fíjate en cómo se desarrolla cada idea.</p>${parts().map(ejemplo).join('')}</section>
   <div class="row"><button data-a="otra">${ico(I.again)}Repetir</button>${more()}</div></div>`};
  m.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.u){Snd.unlock();if(Snd.busy)return Snd.stop();Snd.src(turns[+b.dataset.u].url).catch(()=>{});return}
+  if(b.dataset.mod){Snd.unlock();if(Snd.busy)return Snd.stop();Snd.file(`x-${s.id}-mod`).catch(x=>toast(msg(x)));return}
   if(b.dataset.self){self[+b.dataset.self]=!self[+b.dataset.self];b.setAttribute('aria-pressed',self[+b.dataset.self]);return}
   switch(b.dataset.a){
   case'nomic':noMic=true;case'go':Snd.unlock();if(!noMic&&Rec.can)Rec.wake();else noMic=true;i=0;turns=[];fb=null;end.log=0;
