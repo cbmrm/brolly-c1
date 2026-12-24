@@ -1,0 +1,25 @@
+// Comprueba los ejercicios: formato oficial, claves coherentes, corrección y longitudes.
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import * as C from '../js/core.js';
+import P from '../content/reading-practice.js';import M from '../content/reading-mock.js';import L from '../content/listening.js';import W from '../content/writing.js';import S from '../content/speaking.js';import D from '../content/diagnostic.js';import B,{KINDS} from '../content/bank.js';
+const wc=t=>(t.match(/[A-Za-z0-9À-ÿ]+(?:['’.,-][A-Za-z0-9À-ÿ]+)*/g)||[]).length;
+const sets=[...P,...M,...L.filter(s=>s.id[0]!=='d')];
+const right=it=>it.key?it.show:it.o?it.a:Array.isArray(it.a)?it.a[0]:it.a;
+test('cada parte tiene el número de preguntas del examen',()=>{for(const pre of ['p','m1'])for(const p of ['r1','r2','r3','r4','r5','r6','r7','r8','l1','l2','l3','l4']){const s=sets.find(x=>x.id===pre+'-'+p);assert.ok(s,pre+p);assert.equal(s.items.length,C.PARTS[p].q,s.id)}});
+test('totales oficiales: 78 puntos en Reading and Use of English y 30 en Listening',()=>{for(const l of [P,M])assert.equal(l.reduce((n,s)=>n+C.grade(s).max,0),78);for(const pre of ['p-','m1-'])assert.equal(L.filter(s=>s.id.startsWith(pre)).reduce((n,s)=>n+C.grade(s).max,0),30)});
+test('la clave da siempre la nota máxima y todo está explicado',()=>{for(const s of [...sets,...L,D]){const a={};s.items.forEach((it,i)=>a[i]=right(it));const g=C.grade(s,a);g.items.forEach((r,i)=>assert.ok(r.ok,s.id+' '+i+' '+JSON.stringify(a[i])+JSON.stringify(r)));for(const it of s.items)assert.ok(it.x?.length>10,s.id)}
+ for(const it of B)assert.ok(C.gradeItem({items:[it]},0,right(it)).ok,it.id)});
+test('opciones sin repetir y clave dentro de rango',()=>{for(const s of [...sets,...L,D,{items:B}])for(const it of s.items){if(it.o){assert.equal(new Set(it.o).size,it.o.length,JSON.stringify(it));assert.ok(it.a>=0&&it.a<it.o.length)}if(typeof it.a==='string'){const n=s.letters?.length||8;assert.ok(C.LET.slice(0,n).includes(it.a))}}});
+test('número de opciones: 4 en r1, r5 y l3; 3 en l1',()=>{for(const s of sets){const n={r1:4,r5:4,l3:4,l1:3}[s.part];if(n)s.items.forEach(it=>assert.equal(it.o.length,n,s.id))}});
+test('huecos en su sitio',()=>{for(const s of sets)if(/^r[1237]$/.test(s.part)){const g=[...s.text.matchAll(/\{(\d)\}/g)].map(m=>+m[1]);assert.deepEqual(g,s.items.map((_,i)=>i),s.id)}for(const s of sets.filter(x=>x.part==='r7')){assert.equal(s.paras.length,7);assert.equal(new Set(s.items.map(i=>i.a)).size,6)}});
+test('claves repartidas: ninguna letra copa las respuestas',()=>{for(const s of sets){const c={};s.items.forEach(i=>{if(i.o||typeof i.a==='string')c[i.a]=(c[i.a]||0)+1});for(const k in c)assert.ok(c[k]<=Math.ceil(s.items.length/2),s.id+JSON.stringify(c))}});
+test('key word transformations: 3 a 6 palabras e incluyen la clave',()=>{for(const it of [...P[3].items,...M[3].items,...D.items.filter(i=>i.key),...B.filter(b=>b.key)]){for(const a of it.a[0])for(const b of it.a[1]){const v=a+' '+b;assert.ok(v.split(' ').includes(it.key.toLowerCase()),v);const n=C.words(v);if(n<3||n>6)console.log('fuera de rango (no puntúa):',v)}const n=C.words(it.show);assert.ok(n>=3&&n<=6,it.show+n)}});
+test('la corrección distingue mitades, contracciones y límites',()=>{const it=M[3].items.find(i=>i.key==='LONG'),g=v=>C.gradeKwt(it,v).got;assert.equal(g("as long as it doesn't"),2);assert.equal(g('as long as it does not'),2);assert.equal(g('As long as it doesn’t.'),2);assert.equal(g('as long as it will not'),1);assert.equal(g('if it does not'),0);
+ const w=P[3].items[0];assert.equal(C.gradeKwt(w,"wish I'd accepted").got,2);assert.equal(C.gradeKwt(w,'wish I accepted').got,1);assert.equal(C.gradeKwt(w,'').got,0);
+ const l=L.find(s=>s.id==='p-l2');assert.ok(C.gradeItem(l,1,'the wind').ok);assert.ok(!C.gradeItem(l,1,'the cold').ok)});
+test('textos modelo de 220 a 260 palabras',()=>{for(const w of W)if(w.model){const n=wc(w.model.replace(/•/g,''));assert.ok(n>=220&&n<=260,w.id+' '+n)}});
+test('Writing: un essay y tres opciones en el simulacro',()=>{const m=W.filter(w=>w.set==='m1');assert.equal(m.filter(w=>w.part==='w1').length,1);assert.equal(m.filter(w=>w.part==='w2').length,3)});
+test('repaso: las frases sueltas llevan su hueco',()=>{for(const s of sets)if(/^r[123]$/.test(s.part))s.items.forEach((_,i)=>{const t=C.snippet(s,i);assert.equal((t.match(/\{\}/g)||[]).length,1,s.id+i);assert.ok(!/\{\d/.test(t))})});
+test('banco: ids únicos, un hueco por frase',()=>{assert.equal(new Set(B.map(b=>b.id)).size,B.length);for(const b of B){assert.ok(KINDS[b.k]);if(b.q)assert.equal(b.q.split('___').length,2,b.q)}});
+test('hay un audio por cada guion',()=>{for(const s of L)for(const a of s.audio)assert.ok(fs.statSync(new URL('../audio/'+a.file+'.mp3',import.meta.url)).size>1e5,a.file)});
+test('repaso espaciado',()=>{assert.equal(C.schedule(null,true,'2026-12-24').due,'2026-12-25');assert.equal(C.schedule({b:1},true,'2026-12-31').due,'2027-01-07');assert.equal(C.schedule({b:3},false,'2026-12-24').b,0);assert.equal(C.schedule({b:4},true),null);assert.equal(C.streak({'2026-12-23':1,'2026-12-22':1},'2026-12-24'),2)});
