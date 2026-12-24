@@ -100,3 +100,4 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}.fest{bottom:calc(7
 .sheet div[lang] p{margin:0 0 .8em}.sheet div[lang] p:last-child{margin:0}
 
 mark{background:var(--c0);color:inherit;border-radius:6px;padding:1px 3px}mark sup{font-size:.7em;font-weight:800;margin-left:2px}.notas{margin:0;padding-left:24px;display:grid;gap:12px}.nota{padding:4px 0}.cambio{display:grid;gap:4px;padding-bottom:10px;border-bottom:2px solid var(--line)}.cambio:last-child{border:0}
+.ejm{display:grid;gap:3px;border-left:5px solid var(--start);padding:4px 0 4px 14px}.ejm span{color:var(--dim)}.evo{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:2px solid var(--line)}.evo>b{flex:1}.evo svg{width:16px;height:16px;flex:none}.aviso{margin-bottom:22px}

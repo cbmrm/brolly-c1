@@ -15,4 +15,13 @@ l4:['Haces las dos tareas a la vez. Marca lo que puedas de ambas en la primera e
 s1:['Contesta con dos o tres frases: la respuesta, una razón y un ejemplo.','No te aprendas respuestas de memoria: se nota y no encaja con la pregunta.','Si no entiendes algo, pide que te lo repitan: «Sorry, could you say that again?»'],
 s2:['Elige dos fotos y compáralas. No las describas por separado.','Guarda la mitad del tiempo para las dos preguntas.','Especula: «they might be…», «she looks as if…».'],
 s3:['Pregunta a tu compañero y responde a lo que dice. Conversar cuenta tanto como hablar bien.','No hace falta tratar todas las ideas en los dos minutos.','No decidas hasta que te lo pidan en el último minuto.'],
-s4:['Da tu opinión, una razón y un matiz: «that said…».','Puedes no estar de acuerdo, con educación.','Recoge algo que haya dicho la otra persona.']};
+s4:['Da tu opinión, una razón y un matiz: «that said…».','Puedes no estar de acuerdo, con educación.','Recoge algo que haya dicho la otra persona.'],
+ w1:['Elige solo dos de los tres puntos de las notas. Desarrollar los tres suele dejar poco espacio para argumentar.',
+  'Al final di cuál de los dos es más importante o más eficaz, y por qué. La tarea lo pide siempre.',
+  'Si usas las opiniones, dilas con tus palabras. No las copies.',
+  'Dedica cinco minutos a un esquema: introducción, un párrafo por punto y conclusión. Entre 220 y 260 palabras.'],
+ w2:['En el examen hay tres opciones y se hace una. Elige el formato que mejor domines, no solo el tema que más te guste.',
+  'Fíjate en quién lo va a leer: de eso depende que el tono sea formal o cercano.',
+  'Subraya cada cosa que te pide la tarea y comprueba al final que todas están en tu texto.',
+  'En «report» y «proposal» ayudan los títulos cortos. En «letter» y «email», no.']
+};

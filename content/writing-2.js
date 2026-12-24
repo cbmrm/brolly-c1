@@ -140,6 +140,72 @@ The book is not without its faults. The chapter on soil could have been half as 
 Even so, I would urge anyone who is about to give something up to read it first. It will not teach you to grow roses, but it may well persuade you to go on trying. I have since bought a cactus. So far, it is alive.`,
 notes:[['I have never owned so much as a cactus','Arranque con gancho. «So much as» = ni siquiera.'],['On the surface, very little happens','Resume el argumento en pocas líneas, sin contarlo todo.'],['What makes the book so absorbing is the voice','Valora mientras describe: es lo que se espera de una reseña.'],['Marlow quietly demolishes that idea','Verbo fuerte y adverbio que contrasta. Mucho mejor que «changes».'],['The book is not without its faults','Doble negación elegante para introducir lo negativo.'],['So far, it is alive','Cierra volviendo a la broma del principio. (El libro y la autora son inventados.)']]},
 
+{id:'q-w1b',part:'w1',type:'essay',set:'q',title:'Reducing stress at university',task:`Your class has attended a talk about stress among university students. You have made the notes below.
+
+**Ways of reducing stress among students**
+• fewer exams
+• free counselling
+• more sports facilities
+
+**Some opinions expressed in the discussion**
+“One bad morning can ruin a whole year's work.”
+“Most students who need help are too embarrassed to ask for it.”
+“An hour in the gym does me more good than any advice.”
+
+${essay()}`,
+model:`Starting university is often described as the best time of a person's life, yet a considerable number of students spend it feeling anxious. Universities have begun to take the problem seriously, and two of the measures under discussion are reducing the number of exams and providing free counselling.
+
+Exams are, for many, the main cause of the pressure. When an entire subject depends on a single morning in June, a sleepless night or a slight cold may undo months of effort. Replacing some of these tests with projects and presentations would spread the workload more evenly and, arguably, give a more accurate picture of what students can do. That said, coursework brings deadlines of its own, and there is no guarantee that students would find six smaller tasks any less stressful than one large one.
+
+Counselling takes a different approach, since it helps students to deal with pressure instead of removing it. This matters because the causes of stress are not always academic: loneliness, money and family problems play a part as well. Admittedly, a service is of little use if people are too embarrassed to approach it. Were it presented as a normal part of university life, however, much of that reluctance would disappear.
+
+For this reason, I believe that counselling would be the more effective solution. Fewer exams might make June more bearable, but the ability to cope with difficulties will be needed long after graduation. No employer is going to cancel a deadline because a member of staff feels nervous.`,
+notes:[['yet a considerable number of students spend it feeling anxious','Contraste desde la primera frase, y «spend time + -ing».'],['may undo months of effort','Verbo preciso: «undo» = echar a perder lo hecho.'],['That said, coursework brings deadlines of its own','«That said» = dicho esto. Introduce el límite de la idea.'],['Admittedly, a service is of little use if','Reconoce el punto débil antes de que lo diga el lector.'],['Were it presented as a normal part of university life','Condicional con inversión.'],['long after graduation','Argumento a largo plazo: decide y convence.']]},
+
+{id:'q-w1c',part:'w1',type:'essay',set:'q',title:'Keeping museums alive',task:`Your class has watched a programme about museums which are losing visitors. You have made the notes below.
+
+**Ways of attracting more people to museums**
+• free entry
+• interactive exhibitions
+• longer opening hours
+
+**Some opinions expressed in the discussion**
+“A family of four can't afford to go every month.”
+“Children want to touch things, not read labels.”
+“Museums close just when most of us finish work.”
+
+${essay()}`,
+model:`Museums preserve objects that tell us who we are, but an empty museum tells nobody anything. As visitor numbers continue to fall in many places, it is worth considering how the public might be won back. Free entry and longer opening hours are both frequently proposed.
+
+There is a strong case for abolishing the entrance fee. For a family with several children, a visit can cost as much as a week's food, with the result that museums risk becoming a luxury. Free entry would also change the way in which people use them. Somebody who has paid feels obliged to see everything, whereas somebody who has not can drop in to look at one favourite painting. The obvious objection is that the money has to come from somewhere, and public funds are limited.
+
+Extending opening hours, by contrast, addresses a problem that is seldom mentioned. The majority of museums close at five or six, precisely when working people become free. Opening until ten on two evenings a week, perhaps with a café and some live music, would bring in visitors who have never been able to come except on a crowded Sunday. The additional staff costs could be covered, at least in part, by the tickets sold.
+
+On balance, I consider longer hours to be the more effective measure. However generous a museum may be, nobody can visit it when the doors are locked. Free entry is an admirable aim, but it will achieve very little until museums are open at the times when people are able to walk in.`,
+notes:[['but an empty museum tells nobody anything','Juega con el verbo «tell» para enganchar al lector.'],['There is a strong case for abolishing the entrance fee','«A strong case for + -ing»: buenos argumentos a favor de.'],['with the result that museums risk becoming a luxury','Consecuencia, y «risk + -ing».'],['The obvious objection is that','Presenta el contraargumento sin decir «disadvantage».'],['addresses a problem that is seldom mentioned','«Address a problem» = abordar un problema.'],['However generous a museum may be','«However + adjetivo» = por muy generoso que sea.']]},
+
+{id:'q-w1d',part:'w1',type:'essay',set:'q',title:'Making the news more reliable',task:`Your class has had a discussion about false news on the internet. You have made the notes below.
+
+**Ways of dealing with false news**
+• stricter laws
+• education in schools
+• action by social media companies
+
+**Some opinions expressed in the discussion**
+“Who decides what is true? A judge?”
+“Teenagers share things without even opening them.”
+“The companies make money from every click, true or false.”
+
+${essay()}`,
+model:`False stories have always existed, but never before have they been able to travel round the world in the time it takes to make a cup of tea. Of the many solutions put forward, stricter laws and better education in schools deserve particular attention.
+
+At first sight, legislation seems the natural response. If those who invent stories for profit faced heavy fines, some of them would undoubtedly think again. In practice, however, laws of this kind are difficult to apply. The authors are often anonymous and may well live in another country. There is also a more serious danger, namely that a government might use such a law to silence its critics. Deciding what is true is not a task that most citizens would willingly hand over to politicians.
+
+Education works more slowly, but it tackles the problem at its root. A false story is harmless unless somebody believes it and passes it on. If pupils were taught to ask who has published a piece of information, and why, they would be far less likely to share it without thinking. In my own school, we spent one lesson trying to identify invented headlines. Nobody in the class got them all right, and none of us has forgotten it.
+
+I am therefore convinced that schools have the more important role to play. Laws can punish a few of the people who write false news, whereas education protects everybody who reads it. It will take years to produce results, but that is surely a reason to begin at once.`,
+notes:[['never before have they been able to travel','Inversión tras «never before», en su sitio natural.'],['At first sight, legislation seems the natural response','Prepara un giro: lo que parece bien a primera vista.'],['namely that a government might use such a law','«Namely» = a saber. Concreta el peligro.'],['tackles the problem at its root','Colocación: atajar el problema de raíz.'],['Nobody in the class got them all right, and none of us has forgotten it','Ejemplo personal breve y con remate.'],['whereas education protects everybody who reads it','Compara las dos medidas en una frase y decide.']]},
+
 /* ---------- Simulacro 2 ---------- */
 {id:'m2-w1',part:'w1',type:'essay',set:'m2',title:'Helping people to learn languages',task:`Your class has watched a discussion about how adults can be encouraged to learn foreign languages. You have made the notes below.
 

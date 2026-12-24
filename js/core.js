@@ -59,11 +59,11 @@ export function snippet(set,i){
 /* ---- Fechas y repaso espaciado ---- */
 export const day=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 export const plus=(d,n)=>{const[a,b,c]=d.split('-').map(Number);return day(new Date(a,b-1,c+n,12).getTime())};
-export const GAPS=[1,3,7,16,35];
+export const GAPS=[1,4,12,30];
 export function schedule(card,ok,today=day()){const b=ok?(card?.b??-1)+1:0;return b>=GAPS.length?null:{b,due:plus(today,GAPS[b]),n:(card?.n||0)+1,f:(card?.f||0)+(ok?0:1)}}
 
 /* ---- Almacén ---- */
-const VACIO=()=>({v:1,prof:{min:20,date:'',name:''},att:[],rev:{},days:{},diag:null,seen:{},texts:[],talks:[],today:null});
+const VACIO=()=>({v:1,prof:{min:20,date:'',name:''},att:[],rev:{},days:{},diag:null,seen:{},texts:[],talks:[],today:null,hist:[],guides:{},learned:0,bak:0});
 const LS=()=>globalThis.localStorage;
 export const DB={s:VACIO(),err:false,
  load(){try{const t=LS().getItem(K+'state');if(t){const j=JSON.parse(t);this.s={...VACIO(),...j,prof:{...VACIO().prof,...j.prof}}}}catch(e){try{const t=LS().getItem(K+'state');if(t)LS().setItem(K+'state-broken',t)}catch{}this.err=true}},
@@ -73,14 +73,33 @@ export const DB={s:VACIO(),err:false,
  // Lo que tarda cada actividad cuenta para el día
  time(ms){const d=day();this.s.days[d]=(this.s.days[d]||0)+Math.min(Math.max(0,ms),9e6);this.save()},
  addAtt(a){this.s.att.push({...a,ts:Date.now()});if(this.s.att.length>600)this.s.att.splice(0,this.s.att.length-600);this.save()},
- card(id,ok){const c=schedule(this.s.rev[id],ok);if(c)this.s.rev[id]=c;else delete this.s.rev[id];this.save()},
+ card(id,ok){const c=schedule(this.s.rev[id],ok);if(c)this.s.rev[id]=c;else{delete this.s.rev[id];this.s.learned=(this.s.learned||0)+1}this.save()},
  miss(id){if(!this.s.rev[id])this.s.rev[id]={b:0,due:plus(day(),1),n:0,f:1};else this.s.rev[id]={...this.s.rev[id],b:0,due:plus(day(),1),f:(this.s.rev[id].f||0)+1}},
  due(d=day()){return Object.entries(this.s.rev).filter(([,c])=>c.due<=d).sort((a,b)=>a[1].due<b[1].due?-1:1).map(x=>x[0])},
  // La clave de Gemini nunca sale en la copia
  dump(){return JSON.stringify({app:'brolly-c1',v:1,at:new Date().toISOString(),state:this.s})},
  restore(t){const j=JSON.parse(t);if(j?.app!=='brolly-c1'||!j.state||!Array.isArray(j.state.att))throw new Error('formato');const n=VACIO();this.s={...n,...j.state,prof:{...n.prof,...j.state.prof}};return this.save()}};
-// Resultado por parte: media de los últimos tres intentos, en porcentaje
-export function byPart(s=DB.s){const r={};for(const p in PARTS){const l=s.att.filter(a=>a.part===p&&a.max).slice(-3);r[p]={n:s.att.filter(a=>a.part===p).length,pc:l.length?Math.round(100*l.reduce((x,a)=>x+a.got,0)/l.reduce((x,a)=>x+a.max,0)):null}}return r}
+// Solo cuenta la primera vez de cada ejercicio: repetir uno conocido infla la nota. En Writing y Speaking, todas.
+export const firsts=(att,p)=>{const v=new Set();return att.filter(a=>a.part===p&&a.max).filter(a=>/^[ws]/.test(p)||!v.has(a.set)&&v.add(a.set))};
+// Resultado por parte: media de los últimos tres ejercicios nuevos, en porcentaje
+export function byPart(s=DB.s){const r={};for(const p in PARTS){const l=firsts(s.att,p).slice(-3);r[p]={n:s.att.filter(a=>a.part===p).length,pc:l.length?Math.round(100*l.reduce((x,a)=>x+a.got,0)/l.reduce((x,a)=>x+a.max,0)):null}}return r}
 export function streak(days,today=day()){let n=0,d=days[today]?today:plus(today,-1);while(days[d]){n++;d=plus(d,-1)}return n}
 // Orden de trabajo: primero lo flojo y lo que aún no se ha tocado
 export function priority(s=DB.s){const b=byPart(s),self=s.diag?.self||{};return Object.keys(PARTS).map(p=>{const P=PARTS[p];let v=b[p].pc??(P.p==='wri'?(self.wri??50):P.p==='spe'?(self.spe??50):s.diag?.sk?.[P.k]??s.diag?.pp?.[P.p]??55);v+=b[p].n*6;const last=s.att.filter(a=>a.part===p).pop();if(last&&Date.now()-last.ts<3*864e5)v+=25;return[p,v]}).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+
+// Evolución: los tres primeros ejercicios de un grupo de partes frente a los tres últimos, si hay al menos seis
+export function trend(ps,s=DB.s){const l=ps.flatMap(p=>firsts(s.att,p)).sort((a,b)=>a.ts-b.ts);if(l.length<6)return null;const f=x=>Math.round(100*x.reduce((n,a)=>n+a.got,0)/x.reduce((n,a)=>n+a.max,0));return[f(l.slice(0,3)),f(l.slice(-3))]}
+
+/* ---- Plan ---- */
+// Cinco familias, cada una con los días que pueden pasar sin tocarla. Lo flojo vuelve antes, pero nada se queda fuera.
+export const FAM={uoe:[['r1','r2','r3','r4'],3],rea:[['r5','r6','r7','r8'],6],lis:[['l1','l2','l3','l4'],5],spe:[['s1','s2','s3','s4'],5],wri:[['w1','w2'],8]};
+const dias=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+// draft: parte (w1 o w2) con un texto a medias; se sigue en días alternos
+export function nextPart(s=DB.s,draft='',hoy=day()){
+ const b=byPart(s),self=s.diag?.self||{},est=p=>{const P=PARTS[p];return b[p].pc??(P.p==='wri'?self.wri:P.p==='spe'?self.spe:s.diag?.sk?.[P.k]??s.diag?.pp?.[P.p])??55};
+ const ult=p=>[...s.att.filter(a=>a.part===p).map(a=>day(a.ts)),...(s.hist||[]).filter(h=>h[1]===p).map(h=>h[0])].sort().pop()||'';
+ const F=Object.entries(FAM).map(([k,[ps,cada]])=>({k,ps,cada,v:ps.reduce((n,p)=>n+est(p),0)/ps.length,u:ps.map(ult).sort().pop()})),med=F.reduce((n,f)=>n+f.v,0)/F.length;
+ for(const f of F){const cada=f.k==='wri'&&draft?2:f.cada*Math.max(.75,Math.min(1.3,1+(f.v-med)/100));f.e=f.u?dias(f.u,hoy)/cada:1.6+(100-f.v)/1000}
+ const f=F.sort((a,b)=>b.e-a.e)[0];if(f.k==='wri'&&draft)return draft;
+ // Dentro de la familia: lo que no se ha visto, luego lo menos hecho y más flojo
+ return f.ps.map(p=>[p,(b[p].n?0:-100)+b[p].n*8+est(p)*.4+(ult(p)&&dias(ult(p),hoy)<3?40:0)]).sort((a,b)=>a[1]-b[1])[0][0]}
