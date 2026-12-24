@@ -1,0 +1,19 @@
+# Brolly
+
+Web personal para preparar el examen C1 Advanced: https://carlosbernalmateo-cmd.github.io/brolly-c1/
+
+- Es una web estática, sin servidor y sin compilar. El progreso se guarda en cada navegador, con nombres que empiezan por `brolly-c1-`.
+- La clave de Gemini es opcional. La pone cada persona en su perfil y no sale de su navegador, salvo hacia Google.
+- No está hecha ni avalada por Cambridge University Press & Assessment. Los ejercicios son originales. Las puntuaciones son orientativas.
+
+## Pruebas
+
+- `npm test` revisa el contenido, las claves y la corrección.
+- `python3 -m http.server 8123` y `node tests/app.e2e.cjs` recorren la app en un iPhone y un ordenador simulados (necesita Playwright).
+
+Al cambiar cualquier archivo, sube el número de `V` en `sw.js`. Si añades audios, actualiza `js/files.js`.
+
+## Licencias de terceros
+
+- Letra Figtree: SIL Open Font License (`fonts/OFL.txt`).
+- Voces sintéticas: Kokoro (Apache 2.0) y Piper con las voces VCTK y Alba (datos CC BY 4.0).

@@ -5,10 +5,11 @@ export const NAV=[['hoy','Hoy',I.home],['practicar','Practicar',I.book],['simula
 // La sesión del día: se decide una vez y no cambia hasta mañana
 export function today(){
  const s=DB.s,d=day(),min=s.prof.min||20;if(s.today?.d===d&&s.today.min===min)return s.today;
- const pr=priority(s).filter(p=>PARTS[p].min<=(min>=20?15:9));
+ // Un texto no cabe en un día: se propone como mucho uno por semana y se escribe a trozos
+ const w=s.att.some(a=>PARTS[a.part]?.p==='wri'&&Date.now()-a.ts<7*864e5)||s.att.length<4,pr=priority(s).filter(p=>PARTS[p].p==='wri'?min>=20&&!w:PARTS[p].min<=(min>=20?15:9));
  const st=[['repaso','Repasar tus fallos',min>=20?5:3],['parte',pr[0]||'r2',min>=20?10:5],['banco','Diez de vocabulario y gramática',min>=20?5:2]];
  s.today={d,min,st,ok:s.today?.d===d?s.today.ok:[]};DB.save();return s.today}
-export const label=([k,v])=>k==='parte'?[`${PAPERS[PARTS[v].p].s}, parte ${PARTS[v].n}`,PARTS[v].t]:k==='repaso'?['Repaso',DB.due().length?`${DB.due().length} tarjetas te esperan`:'Hoy no toca ninguna']:['Vocabulario y gramática','Diez frases rápidas'];
+export const label=([k,v])=>k==='parte'?[`${PAPERS[PARTS[v].p].s}, parte ${PARTS[v].n}`,PARTS[v].p==='wri'?'Un trozo hoy, el resto mañana':PARTS[v].t]:k==='repaso'?['Repaso',DB.due().length?`${DB.due().length} tarjetas te esperan`:'Hoy no toca ninguna']:['Vocabulario y gramática','Diez frases rápidas'];
 export function home(){
  const s=DB.s,t=today(),i=t.st.findIndex((_,j)=>!t.ok.includes(j)),n=streak(s.days),bp=byPart(),fin=i<0;
  const card=!s.diag?`<div class="next"><div><h1>Empezamos por ver tu nivel</h1></div><p>Una prueba corta, de unos 15 minutos. Con ella sabré qué partes te conviene practicar primero.</p><button class="p gross" data-go="prueba">¡Vamos!</button><button class="s" data-go="practicar">Prefiero practicar por mi cuenta</button></div>`
