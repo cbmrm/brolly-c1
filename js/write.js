@@ -1,6 +1,8 @@
 // Writing: escribir, revisar por criterios y corregir con Gemini
 import {brolly,ico,I} from './art.js';import {$,$$,esc,back,toast,wc} from './ui.js';import {DB,day} from './core.js';import {TASKS,open} from './sets.js';import {TYPES,HELP,CRIT} from '../content/writing.js';import {md} from './ex.js';import {Run,step,more} from './run.js';import {AI,msg,writingPrompt,writingJson} from './ai.js';
 const KEYS=['content','communicative','organisation','language'],num=v=>Number.isFinite(+v)&&v!==null?Math.max(0,Math.min(5,+v)):null,arr=x=>Array.isArray(x)?x:[];
+// Coma decimal, como en español
+export const co=v=>v===null||v===undefined?'–':String(v).replace('.',',');
 export const errs=l=>arr(l).filter(e=>e?.original).slice(0,8).map(e=>`<div class="fb"><span lang="en"><del>${esc(e.original)}</del> <ins>${esc(e.better)}</ins></span><span>${esc(e.why)}</span></div>`).join('');
 export const li=l=>`<ul style="margin:0;padding-left:20px;display:grid;gap:6px">${arr(l).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 export function escribir(m,id){const T=TASKS[id];if(!T||!open(id,T.part))return void(location.hash='#/practicar/wri');const H=HELP[T.type]||HELP.email;let r=Run.get(id)||{t:''},busy=null;
@@ -19,7 +21,7 @@ export function escribir(m,id){const T=TASKS[id];if(!T||!open(id,T.part))return 
   ${T.model?`<details class="box"><summary>Ver un texto modelo</summary><div class="txt" lang="en">${T.model.split('\n\n').map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div><p class="dim">Escrito para esta app. Es un buen texto, no el único posible.</p></details>`:''}
   <details class="box"><summary>Tu texto y la tarea</summary>${task}<div class="txt" lang="en">${esc(r.t).split(/\n+/).map(p=>`<p>${p}</p>`).join('')}</div></details>
   <div class="row"><button data-a="edit">Seguir editando</button><button data-a="nuevo">${ico(I.again)}Empezar de cero</button>${more()}</div>`};
- const fb=f=>{const s=KEYS.map(k=>num(f.scores?.[k])),t=s.reduce((a,b)=>a+(b||0),0);return`<section class="st"><div class="row" style="justify-content:space-between"><h2>Corrección</h2><b>${t} de 20</b></div><p class="dim">Nota orientativa de una IA, que puede equivocarse. No es una nota oficial.</p><div class="crit">${CRIT.map(([,t2],i)=>`<div><b>${s[i]??'–'}</b>${t2}</div>`).join('')}</div>
+ const fb=f=>{const s=KEYS.map(k=>num(f.scores?.[k])),t=s.reduce((a,b)=>a+(b||0),0);return`<section class="st"><div class="row" style="justify-content:space-between"><h2>Corrección</h2><b>${co(t)} de 20</b></div><p class="dim">Nota orientativa de una IA, que puede equivocarse. No es una nota oficial.</p><div class="crit">${CRIT.map(([,t2],i)=>`<div><b>${co(s[i])}</b>${t2}</div>`).join('')}</div>
   ${CRIT.map(([,t2],i)=>f.why?.[KEYS[i]]?`<p style="margin:0"><b>${t2}.</b> ${esc(f.why[KEYS[i]])}</p>`:'').join('')}
   ${arr(f.good).length?`<h3>Lo que ya haces bien</h3>${li(f.good)}`:''}${arr(f.next).length?`<h3>Lo que más nota te daría</h3>${li(f.next)}`:''}${errs(f.errors)?`<h3>Fallos principales</h3>${errs(f.errors)}`:''}
   ${f.improved?`<details class="box"><summary>Tu texto, mejorado</summary><div class="txt" lang="en">${esc(f.improved).split(/\n+/).map(p=>`<p>${p}</p>`).join('')}</div></details>`:''}</section>`};

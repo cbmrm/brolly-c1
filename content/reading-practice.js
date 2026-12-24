@@ -44,7 +44,7 @@ items:[
 {stem:'ALTERNATE',a:['alternative'],x:'«A genuine … to» pide un nombre: «an alternative to something» = una alternativa a algo.'}]},
 
 {id:'p-r4',part:'r4',title:'Key word transformations',items:[
-{lead:'I regret not accepting the job in Dublin.',key:'WISH',pre:'I',post:'the job in Dublin.',a:[['wish i had','wish that i had'],['accepted','taken','said yes to']],show:'wish I had accepted',x:'Para lamentar algo del pasado: «wish» + past perfect («I wish I had accepted»).'},
+{lead:'I regret not accepting the job in Dublin.',key:'WISH',pre:'I',post:'the job in Dublin.',a:[['wish i had','wish that i had'],['accepted','taken','said yes to','not turned down','not refused','not rejected','not declined']],show:'wish I had accepted',x:'Para lamentar algo del pasado: «wish» + past perfect («I wish I had accepted»).'},
 {lead:'Nobody told me that the meeting had been cancelled.',key:'DARK',pre:'I was',post:'the meeting being cancelled.',a:[['kept in the dark','left in the dark'],['about']],show:'kept in the dark about',x:'«Keep somebody in the dark about something» = no informar a alguien de algo.'},
 {lead:'It’s possible that Marta didn’t receive the invitation.',key:'MAY',pre:'Marta',post:'the invitation.',a:[['may not have'],['received','got','had','gotten']],show:'may not have received',x:'Posibilidad sobre el pasado: «may (not) have» + participio.'},
 {lead:'The company’s success is due to its willingness to take risks.',key:'DOWN',pre:'The company’s success is',post:'willing to take risks.',a:[['down to'],['its being','it being','their being','them being']],show:'down to its being',x:'«Be down to something» = deberse a algo. Tras la preposición «to» va el gerundio: «being willing».'},
